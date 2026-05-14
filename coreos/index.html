@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<title>Col·leccions dinàmiques</title>
+
+<style>
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial,sans-serif;
+  margin:30px;
+}
+
+/* HEADER */
+
+.header{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  margin-bottom:25px;
+}
+
+h2{
+  margin:0;
+  font-size:xx-large;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+/* CUSTOM SELECT */
+
+.custom-select{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  cursor:pointer;
+
+  font-size:xx-large;
+  font-weight:bold;
+
+  color:#444;
+}
+
+/* valor actual */
+
+.select-current{
+  padding:2px 6px;
+  border-radius:6px;
+
+  transition:
+    background .2s ease,
+    color .2s ease;
+}
+
+/* feedback visual subtil */
+
+.custom-select:hover .select-current,
+.custom-select.open .select-current{
+  background:#f0f0f0;
+}
+
+/* dropdown */
+
+.select-options{
+  position:absolute;
+
+  top:calc(100% + 8px);
+  right:0;
+
+  min-width:260px;
+
+  background:white;
+  border:1px solid #ddd;
+  border-radius:10px;
+
+  box-shadow:
+    0 6px 20px rgba(0,0,0,.08);
+
+  overflow:hidden;
+
+  opacity:0;
+  transform:translateY(-6px);
+
+  pointer-events:none;
+
+  transition:
+    opacity .18s ease,
+    transform .18s ease;
+
+  z-index:1000;
+}
+
+/* visible */
+
+.custom-select.open .select-options{
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+}
+
+/* opcions */
+
+.select-option{
+  padding:12px 14px;
+  font-size:18px;
+
+  transition:background .15s ease;
+}
+
+.select-option:hover{
+  background:#f5f5f5;
+}
+
+.select-option.active{
+  font-weight:bold;
+}
+
+/* BOARD */
+
+#board{
+  display:grid;
+  gap:0px;
+}
+
+.cell{
+  border:1px solid #ccc;
+  padding:15px;
+
+  white-space:pre-line;
+
+  font-size:xx-large;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  background:#f8f8f8;
+
+  min-height:110px;
+}
+
+.even {
+  background-color: rgb(243, 237, 236);
+}
+
+.head:nth-of-type(2n+2) {
+  background-color: rgb(245, 229, 197);
+}
+.head:nth-of-type(2n+1) {
+  background-color: burlywood;
+}
+
+/* .cell:first-child, .cell:nth-of-type(3){
+  background-color: burlywood;
+}
+
+.cell:nth-of-type(3n+2){
+  background-color: rgb(243, 237, 236);
+} */
+
+</style>
+
+<script type="module" src="main.js"></script>
+
+</head>
+<body>
+
+<div class="header">
+
+  <h2>
+    Coreo esgrima ⚔
+
+    <div class="custom-select" id="customSelect">
+
+      <div class="select-current" id="currentValue">
+        Selecciona
+      </div>
+
+      <div class="select-options" id="optionsContainer">
+      </div>
+
+    </div>
+
+  </h2>
+
+</div>
+
+<div id="board"></div>
+
+</body>
+</html>
