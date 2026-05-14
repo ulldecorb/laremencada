@@ -78,5 +78,5 @@ La Remençada Website
 
 ## Resources
 Convertor png a webp/avif:
-- [tinypng](!'https://tinypng.com/?utm_source=chatgpt.com')
-- [squoosh](!'https://squoosh.app/')
+- [tinypng](https://tinypng.com/?utm_source=chatgpt.com)
+- [squoosh](https://squoosh.app/)
